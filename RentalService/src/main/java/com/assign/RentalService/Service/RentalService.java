@@ -26,4 +26,7 @@ public interface RentalService {
 	Rental cancelRental(Long rentalId);
 //
 //	Rental calculateLateFee(Long rentalId);
+	Rental startRental(Rental rental);
+
+    Rental returnRental(Long rentalId);
 }

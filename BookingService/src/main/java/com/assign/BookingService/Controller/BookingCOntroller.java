@@ -30,10 +30,8 @@ public class BookingCOntroller {
 	private BookingService bookingservice;
 	
 	@PostMapping
-	public String createBooking(@RequestBody Booking booking)
-	{
-		bookingservice.createBooking(booking);
-		return "Booking Successfully";
+	public Booking createBooking(@RequestBody Booking booking) {
+	    return bookingservice.createBooking(booking);
 	}
 	
 	@GetMapping

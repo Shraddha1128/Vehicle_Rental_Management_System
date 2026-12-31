@@ -8,6 +8,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.assign.RentalService.Client.BookingClient;
+import com.assign.RentalService.DTO.BookingDTO;
 import com.assign.RentalService.Entity.Rental;
 import com.assign.RentalService.Entity.Rental.RentalStatus;
 import com.assign.RentalService.Repository.RentalRepository;
@@ -99,6 +101,53 @@ public class RentalServiceImple implements RentalService {
 		}
 		rentalrepo.save(rental);
 		return rental;
+	}
+
+	@Autowired
+	private BookingClient bookingclient;
+	
+	@Override
+	public Rental startRental(Rental rental) {
+
+	    BookingDTO booking = bookingclient.getBookingById(rental.getBookingId());
+
+	    if (booking == null) {
+	        throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Booking not found");
+	    }
+
+	    String status = String.valueOf(booking.getBookingStatus()).trim();
+
+	    if (!"CONFIRMED".equalsIgnoreCase(status)) {
+	        throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+	                "Booking is not confirmed. Current status: " + status);
+	    }
+
+	    rental.setUserId(booking.getUserId());
+	    rental.setVehicleId(booking.getVehicleId());
+	    rental.setRentalStatus(RentalStatus.ONGOING);
+
+	    return rentalrepo.save(rental);
+	}
+
+	
+	@Override
+	public Rental returnRental(Long rentalId) {
+
+	    Rental rental = rentalrepo.findRentalByRentalId(rentalId);
+
+	    if (rental == null) {
+	        throw new ResponseStatusException(
+	                HttpStatus.NOT_FOUND, "Rental Not Found");
+	    }
+
+	    rental.setRentalStatus(RentalStatus.COMPLETED);
+
+	    Rental updatedRental = rentalrepo.save(rental);
+
+	    bookingclient.updateBookingStatus(
+	            rental.getBookingId(), "COMPLETED");
+
+	    return updatedRental;
 	}
 	
 
