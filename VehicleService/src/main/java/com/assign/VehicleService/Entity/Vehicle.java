@@ -22,7 +22,7 @@ public class Vehicle {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer vehicleId;
+    private Long vehicleId;
 
     @Column(nullable = false)
     private String vehicleName;
