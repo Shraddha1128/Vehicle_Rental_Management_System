@@ -2,9 +2,9 @@ package com.assign.BookingService.Service;
 
 import java.util.List;
 
+import com.assign.BookingService.DTO.PaymentDTO;
 import com.assign.BookingService.DTO.UserDTO;
 import com.assign.BookingService.DTO.VehicleDTO;
-import com.assign.BookingService.DTO.VehicleDTO.VehicleStatus;
 import com.assign.BookingService.Entity.Booking;
 import com.assign.BookingService.Entity.Booking.BookingStatus;
 
@@ -46,6 +46,10 @@ public interface BookingService {
 	Booking updateBookingStatus(Long bookingId, BookingStatus status);
 
 	Booking updateBooking(Long bookingId, Booking updatedBooking);
+	
+	PaymentDTO makePayment(PaymentDTO payment);
+
+	public PaymentDTO processPayment(Long paymentId) ;
 	
 	
 

@@ -8,9 +8,11 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestClient;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.assign.BookingService.BookingRepo;
+import com.assign.BookingService.DTO.PaymentDTO;
 import com.assign.BookingService.DTO.UserDTO;
 import com.assign.BookingService.DTO.VehicleDTO;
 import com.assign.BookingService.DTO.VehicleDTO.VehicleStatus;
@@ -272,6 +274,28 @@ public class BookingServiceImple implements BookingService {
 		return vehicle;
 	}
 	
+	@Autowired
+	private RestClient restClient;
+	
+	@Override
+	public PaymentDTO makePayment(PaymentDTO payment) {
+
+	    return restClient.post()
+	            .uri("/api/payments")
+	            .body(payment)
+	            .retrieve()
+	            .body(PaymentDTO.class);
+	}
+
+	
+	@Override
+	public PaymentDTO processPayment(Long paymentId) {
+
+	    return restClient.put()
+	            .uri("/api/payments/processpayment/{paymentId}", paymentId)
+	            .retrieve()
+	            .body(PaymentDTO.class);
+	}
 	
 	
 

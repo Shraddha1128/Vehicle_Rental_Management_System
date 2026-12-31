@@ -2,7 +2,6 @@ package com.assign.BookingService.Controller;
 
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -16,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.assign.BookingService.DTO.PaymentDTO;
 import com.assign.BookingService.DTO.UserDTO;
 import com.assign.BookingService.DTO.VehicleDTO;
 import com.assign.BookingService.Entity.Booking;
@@ -99,5 +99,15 @@ public class BookingCOntroller {
 	public Booking calculateBookingAmount(@PathVariable Long vehicleId,@RequestBody Booking booking)
 	{
 		return bookingservice.updateBooking(vehicleId, booking);
+	}
+	
+	@PostMapping("/makepayment")
+	public PaymentDTO makePayment(@RequestBody PaymentDTO payment) {
+	    return bookingservice.makePayment(payment);
+	}
+	
+	@PutMapping("/processpayment/{paymentId}")
+	public PaymentDTO processPayment(@PathVariable Long paymentId) {
+		return bookingservice.processPayment(paymentId);
 	}
 }

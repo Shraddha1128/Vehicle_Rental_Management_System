@@ -30,10 +30,9 @@ public class PaymentController {
 	}
 	
 	@PostMapping
-	public String createPayments(@RequestBody Payment payment)
+	public Payment createPayments(@RequestBody Payment payment)
 	{
-		paymentservice.createPayment(payment);
-		return "Payment Created Successfully";
+	    return paymentservice.createPayment(payment);
 	}
 	
 	@GetMapping("/{paymentId}")
