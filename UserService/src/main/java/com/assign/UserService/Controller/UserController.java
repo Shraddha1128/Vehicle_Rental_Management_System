@@ -4,8 +4,17 @@ package com.assign.UserService.Controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
+import com.assign.UserService.DTO.LoginRequest;
+import com.assign.UserService.DTO.LoginResponse;
 import com.assign.UserService.Entity.User;
 import com.assign.UserService.Sevice.UserService;
 
@@ -34,7 +43,7 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    public User getUserById(@PathVariable Integer id) {
+    public User getUserById(@PathVariable Long id) {
         return userservice.getuserbyId(id);
     }
 
@@ -44,7 +53,7 @@ public class UserController {
     }
 
     @DeleteMapping("/{id}")
-    public String deleteUserById(@PathVariable Integer id) {
+    public String deleteUserById(@PathVariable Long id) {
 
         userservice.deleteuser(id);
 
@@ -53,9 +62,14 @@ public class UserController {
 
     @PutMapping("/{id}")
     public User updateUserById(
-            @PathVariable Integer id,
+            @PathVariable Long id,
             @RequestBody User user) {
 
         return userservice.updateuserdetails(id, user);
+    }
+    
+    @PostMapping("/login")
+    public LoginResponse login(@RequestBody LoginRequest request) {
+        return userservice.login(request);
     }
 }

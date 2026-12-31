@@ -2,19 +2,24 @@
 package com.assign.UserService.Sevice;
 
 import java.util.List;
+
+import com.assign.UserService.DTO.LoginRequest;
+import com.assign.UserService.DTO.LoginResponse;
 import com.assign.UserService.Entity.User;
 
 public interface UserService {
 
     void registernewuser(User user);
 
-    User getuserbyId(Integer id);
+    User getuserbyId(Long id);
 
     User getuserbyEmail(String email);
 
     List<User> getallusers();
 
-    User updateuserdetails(Integer id, User user);
+    User updateuserdetails(Long id, User user);
 
-    void deleteuser(Integer id);
+    void deleteuser(Long id);
+    
+    LoginResponse login(LoginRequest request);
 }
