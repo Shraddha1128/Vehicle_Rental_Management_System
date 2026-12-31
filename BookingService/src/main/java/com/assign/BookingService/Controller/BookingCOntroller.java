@@ -16,6 +16,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.assign.BookingService.DTO.UserDTO;
+import com.assign.BookingService.DTO.VehicleDTO;
 import com.assign.BookingService.Entity.Booking;
 import com.assign.BookingService.Entity.Booking.BookingStatus;
 import com.assign.BookingService.Service.BookingService;
@@ -41,33 +43,35 @@ public class BookingCOntroller {
 	}
 	
 	@GetMapping("/{id}")
-	public Optional<Booking> getBookingsById(@PathVariable Integer id)
+	public Booking getBookingsById(@PathVariable Long id)
 	{
 		return bookingservice.getBookingById(id);
 	}
 	
 	@GetMapping("/userid/{userId}")
-	public List<Booking> getBookingsByUserId(@PathVariable Integer userId) {
+	public List<Booking> getBookingsByUserId(@PathVariable Long userId) {
 		
 		return bookingservice.getBookingsByUserId(userId);
 	}
 	
 	@GetMapping("vehicleId/{vehicleId}")
-	public List<Booking> getBookingsByVehicleId(@PathVariable Integer vehicleId)
+	public List<Booking> getBookingsByVehicleId(@PathVariable Long vehicleId)
 	{
 		return bookingservice.getBookingsByVehicleId(vehicleId);
 	}
 	
 	@DeleteMapping("/{bookingId}")
-	public Booking cancelBooking(@PathVariable Integer bookingId) {
+	public Booking cancelBooking(@PathVariable Long bookingId) {
 	
 		return bookingservice.cancelBooking(bookingId);
 	}
 	
-	@PutMapping("/updatestatus")
-	public Booking updateBookingStatus(@RequestParam Integer bookingId,@RequestParam BookingStatus status)
-	{
-		return bookingservice.updateBookingStatus(bookingId, status);
+	@PutMapping("/updatestatus/{bookingId}/status")
+	public Booking updateBookingStatus(
+	        @PathVariable Long bookingId,
+	        @RequestParam BookingStatus status) {
+
+	    return bookingservice.updateBookingStatus(bookingId, status);
 	}
 	
 	@GetMapping("/check-availability")
@@ -78,5 +82,22 @@ public class BookingCOntroller {
 
 	    return bookingservice.checkBookingAvailability(
 	            vehicleId, startDate, endDate);
+	}
+	
+	@GetMapping("/userbooking/{bookingId}")
+	public UserDTO getUserByBookingId(@PathVariable Long bookingId)
+	{
+		return bookingservice.getUserByBookingId(bookingId);
+	}
+	
+	@GetMapping("/vehiclebooking/{bookingId}")
+	public VehicleDTO getVehicleByBookingId(@PathVariable Long bookingId) {
+		return bookingservice.getVehicleByBookingId(bookingId);
+	}
+	
+	@PutMapping("/updatebooking/{vehicleId}")
+	public Booking calculateBookingAmount(@PathVariable Long vehicleId,@RequestBody Booking booking)
+	{
+		return bookingservice.updateBooking(vehicleId, booking);
 	}
 }

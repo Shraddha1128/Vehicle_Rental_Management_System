@@ -37,4 +37,6 @@ public interface VehicleRepository extends JpaRepository<Vehicle,Integer> {
 
 	long countByStatus(VehicleStatus status);
 
+	Vehicle findVehicleByVehicleId(Long vehicleId);
+
 }

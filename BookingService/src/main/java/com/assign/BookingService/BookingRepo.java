@@ -9,11 +9,11 @@ import com.assign.BookingService.Entity.Booking;
 import com.assign.BookingService.Entity.Booking.BookingStatus;
 
 @Repository
-public interface BookingRepo extends JpaRepository<Booking, Integer> {
+public interface BookingRepo extends JpaRepository<Booking, Long> {
 
-	List<Booking> findBookingByUserId(Integer userId);
+	List<Booking> findBookingByUserId(Long userId);
 
-	List<Booking> findBookingByVehicleId(Integer vehicleId);
+	List<Booking> findBookingByVehicleId(Long vehicleId);
 
 	boolean existsByVehicleIdAndBookingStatusInAndStartDateLessThanEqualAndEndDateGreaterThanEqual(
 	        Long vehicleId,
@@ -21,5 +21,12 @@ public interface BookingRepo extends JpaRepository<Booking, Integer> {
 	        LocalDate endDate,
 	        LocalDate startDate
 	);
+
+	
+
+	Booking findBookingByBookingId(Long bookingId);
+
+	boolean existsByVehicleIdAndBookingIdNotAndBookingStatusInAndStartDateLessThanEqualAndEndDateGreaterThanEqual(
+			Long vehicleId, Long bookingId, List<BookingStatus> of, LocalDate endDate, LocalDate startDate);
 
 }

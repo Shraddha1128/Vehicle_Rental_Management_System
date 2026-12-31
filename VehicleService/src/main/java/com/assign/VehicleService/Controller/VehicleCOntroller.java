@@ -143,4 +143,9 @@ public class VehicleCOntroller {
 
 	    return vehicleservice.getVehicleCountByStatus(status);
 	}
+	
+	@PutMapping("/updatevehiclestatus/{vehicleId}")
+	public Vehicle updateVehicleStatus(@PathVariable Long vehicleId,@RequestParam VehicleStatus status) {
+		return vehicleservice.updateVehicleStatus(vehicleId, status);
+	}
 }

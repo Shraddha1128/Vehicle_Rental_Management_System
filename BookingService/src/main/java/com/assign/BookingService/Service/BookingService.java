@@ -1,8 +1,10 @@
 package com.assign.BookingService.Service;
 
 import java.util.List;
-import java.util.Optional;
 
+import com.assign.BookingService.DTO.UserDTO;
+import com.assign.BookingService.DTO.VehicleDTO;
+import com.assign.BookingService.DTO.VehicleDTO.VehicleStatus;
 import com.assign.BookingService.Entity.Booking;
 import com.assign.BookingService.Entity.Booking.BookingStatus;
 
@@ -14,29 +16,37 @@ public interface BookingService {
     Booking createBooking(Booking booking);
 
     // Get booking by ID
-    Optional<Booking> getBookingById(Integer id);
+    Booking getBookingById(Long id);
 
     // Get all bookings
     List<Booking> getAllBookings();
 
     // Get bookings by customer ID
-    List<Booking> getBookingsByUserId(Integer userId);
+    List<Booking> getBookingsByUserId(Long userId);
 
     // Get bookings by vehicle ID
-    List<Booking> getBookingsByVehicleId(Integer vehicleId);
+    List<Booking> getBookingsByVehicleId(Long vehicleId);
 
     // Cancel booking
-    Booking cancelBooking(Integer bookingId);
+    Booking cancelBooking(Long bookingId);
 
     // Update booking status
-    Booking updateBookingStatus(Integer bookingId, BookingStatus status);
-
+   
     // Calculate booking amount
-    Booking calculateBookingAmount(Integer vehicleId, Booking booking);
-
+    
     // Check vehicle availability for selected dates
     boolean checkBookingAvailability(Long vehicleId, 
                                      java.time.LocalDate startDate,
                                      java.time.LocalDate endDate);
+    
+    UserDTO getUserByBookingId(Long bookingId);
+    
+    VehicleDTO getVehicleByBookingId(Long bookingId);
+
+	Booking updateBookingStatus(Long bookingId, BookingStatus status);
+
+	Booking updateBooking(Long bookingId, Booking updatedBooking);
+	
+	
 
 }

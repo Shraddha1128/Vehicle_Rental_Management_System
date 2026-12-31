@@ -197,6 +197,17 @@ public class VehicleServiceImple implements VehicleService {
 	public long getVehicleCountByStatus(VehicleStatus status) {
 	    return vehiclerepo.countByStatus(status);
 	}
+	@Override
+	public Vehicle updateVehicleStatus(Long vehicleId, VehicleStatus status) {
+		Vehicle vehicle = vehiclerepo.findVehicleByVehicleId(vehicleId);
+		if(vehicle == null)
+		{
+			throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Vehicle not found");
+		}
+		vehicle.setStatus(status);
+		vehiclerepo.save(vehicle);
+		return vehicle;
+	}
 
 	
 }

@@ -63,5 +63,7 @@ public interface VehicleService {
     long getVehicleCount();
 
     long getVehicleCountByStatus(VehicleStatus status);
+    
+    Vehicle updateVehicleStatus(Long vehicleId, VehicleStatus status);
 
 }
